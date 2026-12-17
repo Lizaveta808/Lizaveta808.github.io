@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Матюшкова Елизавета">
+  <title>Портфолио Елизавета</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0e0e12;
+      --surface: #1a1a24;
+      --accent: #e94560;
+      --text: #f0f0f5;
+      --muted: #9a9ab0;
+      --radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(14, 14, 18, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+      position: relative;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+      z-index: 110;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 110;
+    }
+
+    .burger span {
+      display: block;
+      width: 26px;
+      height: 2.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    .burger.active span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+    .burger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .burger.active span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    section {
+      padding: 90px 0 60px;
+      scroll-margin-top: 64px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #fff 30%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: var(--accent);
+      margin-top: 10px;
+      border-radius: 2px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .hero p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(233, 69, 96, 0.35);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: var(--radius);
+      transition: transform .3s, opacity .3s;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.04);
+      opacity: .85;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 520px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color .2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-msg {
+      font-size: 0.9rem;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
+    footer {
+      background: var(--surface);
+      padding: 40px 0;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-contacts a {
+      color: var(--muted);
+      text-decoration: none;
+      display: block;
+      font-size: 0.95rem;
+      transition: color .2s;
+    }
+
+    .footer-contacts a:hover { color: var(--accent); }
+
+    .socials {
+      display: flex;
+      gap: 14px;
+    }
+
+    .socials a {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      transition: background .2s, transform .2s;
+    }
+
+    .socials a:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .socials svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--text);
+    }
+
+    .copyright {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    @media (max-width: 768px) {
+      .burger { display: flex; }
+
+      .nav-links {
+        position: fixed;
+        top: 64px;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        background: rgba(14, 14, 18, 0.98);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .35s ease;
+      }
+
+      .nav-links.open {
+        max-height: 300px;
+      }
+
+      .nav-links li {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 16px 0;
+        font-size: 1rem;
+        border-top: 1px solid rgba(255,255,255,0.05);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo { font-size: 1rem; }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      section { padding: 70px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="container">
+      <div class="logo">ELIZAVETA MUSIC</div>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero container">
+      <h1>Музыка — это<br>моя жизнь</h1>
+      <p>Привет! Меня зовут Елизавета. Я автор-исполнитель и музыкант. Пишу атмосферные треки, выступаю на концертах и готовлюсь к записи альбомов. Добро пожаловать в моё творческое пространство.</p>
+      <a href="#contact" class="btn">Связаться со мной</a>
+    </section>
+
+    <section id="about" class="container">
+      <h2>Обо мне</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Более 13 лет я занимаюсь музыкой: от походов в музыкальную школу до концертных выступлений. Играю на гитаре, фортепиано и ударных, работаю над музыкой и текстами.</p>
+          <p>Мой стиль — это смесь поп и рок музыки. Я выступала на различных конкурсах и мероприятиях. Каждый концерт — это история, которую мы проживаем вместе с залом.</p>
+          <p>Создатель музыкальной группы "TEEKANNO".</p>
+          <p>Победитель и участник конкурса "Всероссийская Студенческая весна" в различных номинациях.</p>
+        </div>
+        <img class="about-photo" src="Мое фото.jpg" alt="Мое Фото">
+      </div>
+    </section>
+
+    <section id="gallery" class="container">
+      <h2>Галерея</h2>
+      <div class="gallery">
+        <img src="Концерт 1.jpg" alt="Концерт 1">
+        <img src="Концерт 2.jpg" alt="Концерт 2">
+        <img src="Концерт 3.jpg" alt="Концерт 3">
+        <img src="Концерт 4.jpg" alt="Концерт 4">
+        <img src="Концерт 5.jpg" alt="Концерт 5">
+        <img src="Концерт 6.jpg" alt="Концерт 6">
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <h2>Контакты</h2>
+      <form class="contact-form" id="contactForm" novalidate>
+        <input type="text" id="name" placeholder="Ваше имя" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <textarea id="message" placeholder="Сообщение" required></textarea>
+        <button type="submit" class="btn">Отправить</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-contacts">
+          <a href="tel:+79818516268">+7 (981) 851-62-68</a>
+          <a href="mailto:elizavetamatyushkova@yandex.ru">elizavetamatyushkova@yandex.ru</a>
+        </div>
+        <div class="socials">
+          <a href="https://t.me/Lizaveta808" target="_blank" aria-label="Telegram">
+            <svg viewBox="0 0 24 24"><path d="M9.04 15.55l-.38 4.03c.54 0 .78-.23 1.06-.51l2.55-2.43 5.28 3.86c.97.53 1.67.25 1.93-.9L22.9 3.5c.3-1.4-.5-1.95-1.44-1.6L2.2 9.3c-1.36.53-1.34 1.28-.23 1.62l4.94 1.54L18.4 5.1c.56-.37 1.07-.16.65.21L9.04 15.55z"/></svg>
+          </a>
+          <a href="https://vk.ru/liiiizzzaaaaa" target="_blank" aria-label="VK">
+            <svg viewBox="0 0 24 24"><path d="M12.79 17.5c-5.6 0-8.8-3.84-8.93-10.22h2.8c.09 4.68 2.16 6.67 3.8 7.08V7.28h2.64v4.04c1.62-.17 3.32-2.02 3.9-4.04h2.63c-.44 2.5-2.29 4.35-3.6 5.1 1.31.61 3.42 2.23 4.22 5.12h-2.9c-.63-1.96-2.18-3.48-4.25-3.68v3.68h-.31z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Матюшкова Елизавета. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        burger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        msg.textContent = 'Пожалуйста, заполните все поля.';
+        msg.style.color = '#e94560';
+        return;
+      }
+
+      if (!email.includes('@')) {
+        msg.textContent = 'Введите корректный email (должен содержать @).';
+        msg.style.color = '#e94560';
+        return;
+      }
+
+      msg.textContent = 'Спасибо! Ваше сообщение отправлено.';
+      msg.style.color = '#4ade80';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
